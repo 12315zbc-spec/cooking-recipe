@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘奕帆小厨神今晚要吃什么好呢</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF7A45',
+                        secondary: '#4CAF50',
+                        neutral: '#FAFAFA',
+                        dark: '#2D2A32',
+                        shandong: '#3E92CC',
+                        northeast: '#E63946',
+                        home: '#FFB830'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'card-hover': '0 10px 30px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-balance {
+                text-wrap: balance;
+            }
+            .bg-pattern {
+                background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+            .section-divider {
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-neutral text-dark min-h-screen antialiased">
+    <!-- 顶部装饰条 -->
+    <div class="h-1 bg-gradient-to-r from-shandong via-home to-northeast"></div>
+    
+    <!-- 顶部导航 -->
+    <header class="bg-white shadow-sm py-8">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-dark mb-3 tracking-tight">
+                刘奕帆小厨神的小菜谱登场!!
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.2rem)] text-gray-600 max-w-2xl mx-auto text-balance">
+                家常菜、山东菜和东北菜，15-30分钟即可完成
+            </p>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container mx-auto px-4 py-10">
+        <!-- 照片区域 -->
+        <section class="mb-12 text-center">
+            <div class="inline-block rounded-2xl overflow-hidden shadow-lg border border-gray-100 transform rotate-1 transition-all duration-500 hover:rotate-0 hover:shadow-xl">
+                <img src="../img/食谱.jpg" alt="刘奕帆小厨神的照片" class="w-full max-w-2xl h-auto object-cover">
+                <div class="absolute -bottom-2 -right-2 bg-primary text-white text-xs font-bold px-4 py-1 rounded-tl-lg shadow-md">
+                </div>
+            </div>
+        </section>
+
+        <!-- 控制区域 -->
+        <section class="mb-14 bg-white rounded-2xl shadow-card p-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex flex-wrap items-center gap-3">
+                    <button class="type-filter active px-4 py-2 rounded-full text-sm font-medium bg-primary text-white" data-type="all">
+                        全部菜品
+                    </button>
+                    <button class="type-filter px-4 py-2 rounded-full text-sm font-medium bg-gray-100 hover:bg-gray-200 transition-colors" data-type="家常菜">
+                        <span class="inline-block w-2 h-2 rounded-full bg-home mr-2"></span>家常菜
+                    </button>
+                    <button class="type-filter px-4 py-2 rounded-full text-sm font-medium bg-gray-100 hover:bg-gray-200 transition-colors" data-type="山东菜">
+                        <span class="inline-block w-2 h-2 rounded-full bg-shandong mr-2"></span>山东菜
+                    </button>
+                    <button class="type-filter px-4 py-2 rounded-full text-sm font-medium bg-gray-100 hover:bg-gray-200 transition-colors" data-type="东北菜">
+                        <span class="inline-block w-2 h-2 rounded-full bg-northeast mr-2"></span>东北菜
+                    </button>
+                </div>
+                
+                <div class="flex gap-3">
+                    <button id="randomBtn" class="group bg-primary hover:bg-primary/90 text-white font-bold py-2.5 px-6 rounded-full text-sm shadow transition-all duration-300 flex items-center">
+                        <i class="fa fa-random mr-2 transform group-hover:rotate-12 transition-transform duration-300"></i>
+                        随机推荐5道
+                    </button>
+                    <button id="showAllBtn" class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium py-2.5 px-6 rounded-full text-sm transition-all duration-300 flex items-center">
+                        <i class="fa fa-th-large mr-2"></i>
+                        查看全部
+                    </button>
+                </div>
+            </div>
+            
+        </section>
+
+        <div class="section-divider mb-10"></div>
+
+        <!-- 菜品展示区域 -->
+        <section id="recipesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            <!-- 初始提示 -->
+            <div class="col-span-full bg-white rounded-2xl shadow-card p-8 text-center transition-all duration-300 hover:shadow-card-hover">
+                <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa fa-cutlery text-4xl text-primary"></i>
+                </div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-3">刘奕帆 好好吃饭!!</h3>
+                <p class="text-gray-500 max-w-xl mx-auto mb-6">
+                    点击上方按钮随机获取5道菜品，或查看全部50道菜谱
+                </p>
+                <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                    <div class="flex items-center">
+                        <span class="inline-block w-3 h-3 rounded-full bg-home mr-2"></span>
+                        <span class="text-sm text-gray-600">家常菜 (25道)</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="inline-block w-3 h-3 rounded-full bg-shandong mr-2"></span>
+                        <span class="text-sm text-gray-600">山东菜 (15道)</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="inline-block w-3 h-3 rounded-full bg-northeast mr-2"></span>
+                        <span class="text-sm text-gray-600">东北菜 (10道)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-8 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="font-medium">刘奕帆小厨神的菜品推荐</p>
+                    <p class="text-sm text-gray-400 mt-1">要好好吃饭好吗，答应我</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-book mr-1"></i> 食谱集
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-star mr-1"></i> 收藏
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-share-alt mr-1"></i> 分享
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-6 pt-6 text-center text-sm text-gray-500">
+                &copy; 2025 刘奕帆小厨神 祝你天天开心
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 50道快捷菜品数据库
+        const recipes = [
+            // 家常菜 (25道)
+            {
+                name: "番茄炒蛋",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "番茄 2个",
+                    "鸡蛋 3个",
+                    "小葱 2根",
+                    "食用油 30ml",
+                    "盐 3g",
+                    "糖 5g"
+                ],
+                method: [
+                    "番茄切块，鸡蛋搅匀，小葱切葱花",
+                    "热油炒鸡蛋至凝固盛出",
+                    "炒番茄至出汁，加盐和糖",
+                    "倒入鸡蛋翻炒均匀，撒葱花出锅"
+                ],
+                lazyMethod: [
+                    "番茄鸡蛋一起搅匀，加盐糖",
+                    "热油倒入混合物",
+                    "搅拌至熟即可"
+                ]
+            },
+            {
+                name: "蛋炒饭",
+                type: "家常菜",
+                icon: "fa-fire",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "冷米饭 300g",
+                    "鸡蛋 2个",
+                    "胡萝卜 50g",
+                    "青豆 50g",
+                    "食用油 30ml",
+                    "盐 3g",
+                    "葱花 10g"
+                ],
+                method: [
+                    "鸡蛋搅匀，胡萝卜切小丁",
+                    "炒鸡蛋盛出，再炒胡萝卜和青豆",
+                    "加入米饭打散，加鸡蛋和盐",
+                    "翻炒均匀，撒葱花即可"
+                ],
+                lazyMethod: [
+                    "所有材料切好，鸡蛋打散",
+                    "锅中倒油，倒入所有材料翻炒",
+                    "加盐调味即可"
+                ]
+            },
+            {
+                name: "凉拌黄瓜",
+                type: "家常菜",
+                icon: "fa-leaf",
+                time: "5分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "黄瓜 2根",
+                    "大蒜 5瓣",
+                    "生抽 15ml",
+                    "香醋 10ml",
+                    "香油 5ml",
+                    "盐 3g",
+                    "白糖 3g"
+                ],
+                method: [
+                    "黄瓜拍碎切段，大蒜切末",
+                    "加入所有调料",
+                    "拌匀腌制5分钟即可"
+                ],
+                lazyMethod: [
+                    "黄瓜拍碎切段，放入保鲜袋",
+                    "加入所有调料，摇晃均匀即可"
+                ]
+            },
+            {
+                name: "青椒土豆丝",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "土豆 2个",
+                    "青椒 1个",
+                    "葱 1根",
+                    "食用油 20ml",
+                    "盐 3g",
+                    "醋 5ml"
+                ],
+                method: [
+                    "土豆、青椒切丝，土豆丝泡水去淀粉",
+                    "热油爆葱花，放入土豆丝翻炒",
+                    "加入青椒丝，加盐和醋",
+                    "翻炒均匀即可出锅"
+                ],
+                lazyMethod: [
+                    "土豆青椒切丝，不泡水",
+                    "直接炒，加调料翻炒3分钟"
+                ]
+            },
+            {
+                name: "炒青菜",
+                type: "家常菜",
+                icon: "fa-leaf",
+                time: "5分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "青菜 300g",
+                    "大蒜 3瓣",
+                    "食用油 20ml",
+                    "盐 3g"
+                ],
+                method: [
+                    "青菜洗净切段，大蒜切末",
+                    "热油爆香大蒜",
+                    "放入青菜大火翻炒至变色",
+                    "加盐调味即可"
+                ],
+                lazyMethod: [
+                    "青菜洗净，放入微波炉",
+                    "加蒜末、油、盐，加热2分钟"
+                ]
+            },
+            {
+                name: "拍黄瓜",
+                type: "家常菜",
+                icon: "fa-leaf",
+                time: "5分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "黄瓜 2根",
+                    "蒜 5瓣",
+                    "小米辣 2个",
+                    "生抽 10ml",
+                    "醋 15ml",
+                    "香油 5ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "黄瓜拍碎切段，蒜切末，小米辣切圈",
+                    "加入所有调料",
+                    "拌匀即可食用"
+                ],
+                lazyMethod: [
+                    "黄瓜拍碎，加入所有调料",
+                    "拌匀即可"
+                ]
+            },
+            {
+                name: "酸辣土豆丝",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "土豆 2个",
+                    "干辣椒 3个",
+                    "醋 15ml",
+                    "食用油 20ml",
+                    "盐 3g",
+                    "糖 2g"
+                ],
+                method: [
+                    "土豆切丝泡水，干辣椒切段",
+                    "热油爆香干辣椒",
+                    "放入土豆丝翻炒2分钟",
+                    "加醋、盐、糖，炒匀出锅"
+                ],
+                lazyMethod: [
+                    "土豆切丝，直接炒",
+                    "加入所有调料翻炒3分钟"
+                ]
+            },
+            {
+                name: "蒜蓉西兰花",
+                type: "家常菜",
+                icon: "fa-pagelines",
+                time: "8分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "西兰花 300g",
+                    "大蒜 5瓣",
+                    "食用油 20ml",
+                    "盐 3g"
+                ],
+                method: [
+                    "西兰花切小朵，大蒜切末",
+                    "西兰花焯水1分钟捞出",
+                    "热油爆香大蒜，放入西兰花",
+                    "加盐翻炒均匀即可"
+                ],
+                lazyMethod: [
+                    "西兰花切小朵，加蒜末、油、盐",
+                    "微波炉加热3分钟"
+                ]
+            },
+            {
+                name: "青椒炒蛋",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "青椒 3个",
+                    "鸡蛋 3个",
+                    "食用油 30ml",
+                    "盐 3g",
+                    "葱 1根"
+                ],
+                method: [
+                    "青椒切丝，鸡蛋搅匀，葱切花",
+                    "炒鸡蛋盛出，再炒青椒",
+                    "加入鸡蛋、盐翻炒",
+                    "撒葱花出锅"
+                ],
+                lazyMethod: [
+                    "青椒切丝，与鸡蛋搅匀",
+                    "热油倒入，加盐炒熟"
+                ]
+            },
+            {
+                name: "醋溜白菜",
+                type: "家常菜",
+                icon: "fa-leaf",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "白菜 400g",
+                    "醋 15ml",
+                    "食用油 20ml",
+                    "盐 3g",
+                    "糖 2g",
+                    "葱 1根"
+                ],
+                method: [
+                    "白菜切丝，葱切花",
+                    "热油爆葱花，放入白菜翻炒",
+                    "加醋、盐、糖",
+                    "翻炒至熟即可"
+                ],
+                lazyMethod: [
+                    "白菜切丝，直接炒",
+                    "加入所有调料翻炒3分钟"
+                ]
+            },
+            {
+                name: "清炒豆角",
+                type: "家常菜",
+                icon: "fa-pagelines",
+                time: "12分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "豆角 300g",
+                    "大蒜 3瓣",
+                    "食用油 20ml",
+                    "盐 3g"
+                ],
+                method: [
+                    "豆角去筋切段，大蒜切末",
+                    "热油爆香大蒜",
+                    "放入豆角翻炒至变色",
+                    "加少量水焖5分钟，加盐炒匀"
+                ],
+                lazyMethod: [
+                    "豆角切段，直接炒",
+                    "加水焖5分钟，加盐即可"
+                ]
+            },
+            {
+                name: "洋葱炒蛋",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "洋葱 1个",
+                    "鸡蛋 3个",
+                    "食用油 30ml",
+                    "盐 3g"
+                ],
+                method: [
+                    "洋葱切丝，鸡蛋搅匀",
+                    "炒鸡蛋盛出，再炒洋葱",
+                    "加入鸡蛋、盐翻炒",
+                    "炒匀即可出锅"
+                ],
+                lazyMethod: [
+                    "洋葱切丝，与鸡蛋搅匀",
+                    "热油倒入，加盐炒熟"
+                ]
+            },
+            {
+                name: "炒空心菜",
+                type: "家常菜",
+                icon: "fa-leaf",
+                time: "5分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "空心菜 300g",
+                    "大蒜 3瓣",
+                    "食用油 20ml",
+                    "盐 3g",
+                    "生抽 5ml"
+                ],
+                method: [
+                    "空心菜切段，大蒜切末",
+                    "热油爆香大蒜",
+                    "放入空心菜大火翻炒",
+                    "加盐和生抽炒匀即可"
+                ],
+                lazyMethod: [
+                    "空心菜切段，加蒜末、油、盐",
+                    "大火快炒2分钟"
+                ]
+            },
+            {
+                name: "丝瓜炒蛋",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "丝瓜 1根",
+                    "鸡蛋 3个",
+                    "食用油 30ml",
+                    "盐 3g",
+                    "葱 1根"
+                ],
+                method: [
+                    "丝瓜切滚刀块，鸡蛋搅匀，葱切花",
+                    "炒鸡蛋盛出，再炒丝瓜",
+                    "加入鸡蛋、盐翻炒",
+                    "撒葱花出锅"
+                ],
+                lazyMethod: [
+                    "丝瓜切块，与鸡蛋同炒",
+                    "加盐炒熟即可"
+                ]
+            },
+            {
+                name: "凉拌海带丝",
+                type: "家常菜",
+                icon: "fa-leaf",
+                time: "10分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "海带丝 200g",
+                    "蒜 3瓣",
+                    "生抽 10ml",
+                    "醋 10ml",
+                    "香油 5ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "海带丝焯水2分钟，捞出过凉",
+                    "加入蒜末和所有调料",
+                    "拌匀即可食用"
+                ],
+                lazyMethod: [
+                    "即食海带丝加所有调料",
+                    "拌匀即可"
+                ]
+            },
+            {
+                name: "红烧豆腐",
+                type: "家常菜",
+                icon: "fa-fire",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "豆腐 1块",
+                    "生抽 15ml",
+                    "老抽 5ml",
+                    "白糖 5g",
+                    "食用油 20ml",
+                    "盐 2g",
+                    "葱花 适量"
+                ],
+                method: [
+                    "豆腐切块，煎至两面金黄",
+                    "加生抽、老抽、白糖、盐和少量水",
+                    "小火焖3分钟",
+                    "大火收汁，撒葱花出锅"
+                ],
+                lazyMethod: [
+                    "豆腐切块煎黄",
+                    "加红烧酱和水焖3分钟"
+                ]
+            },
+            {
+                name: "青椒肉丝",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "猪肉 150g",
+                    "青椒 2个",
+                    "生抽 10ml",
+                    "淀粉 5g",
+                    "食用油 30ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "猪肉切丝用淀粉抓匀，青椒切丝",
+                    "炒肉丝至变色盛出",
+                    "炒青椒至半熟，加肉丝",
+                    "加生抽、盐翻炒均匀"
+                ],
+                lazyMethod: [
+                    "肉丝和青椒丝一起炒",
+                    "加调料翻炒至熟"
+                ]
+            },
+            {
+                name: "西葫芦炒蛋",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "西葫芦 1个",
+                    "鸡蛋 3个",
+                    "食用油 30ml",
+                    "盐 3g",
+                    "葱 1根"
+                ],
+                method: [
+                    "西葫芦切片，鸡蛋搅匀，葱切花",
+                    "炒鸡蛋盛出，再炒西葫芦",
+                    "加入鸡蛋、盐翻炒",
+                    "撒葱花出锅"
+                ],
+                lazyMethod: [
+                    "西葫芦切片，与鸡蛋同炒",
+                    "加盐炒熟即可"
+                ]
+            },
+            {
+                name: "木耳炒肉",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "猪肉 150g",
+                    "干木耳 10g",
+                    "青椒 1个",
+                    "生抽 10ml",
+                    "食用油 30ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "木耳泡发切丝，猪肉切丝，青椒切丝",
+                    "炒肉丝至变色，加木耳和青椒",
+                    "加生抽、盐翻炒",
+                    "炒匀即可出锅"
+                ],
+                lazyMethod: [
+                    "所有材料切丝同炒",
+                    "加调料翻炒至熟"
+                ]
+            },
+            {
+                name: "炒藕片",
+                type: "家常菜",
+                icon: "fa-leaf",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "莲藕 1节",
+                    "青椒 1个",
+                    "醋 10ml",
+                    "食用油 20ml",
+                    "盐 3g",
+                    "葱 1根"
+                ],
+                method: [
+                    "莲藕切片泡水，青椒切丝，葱切花",
+                    "莲藕焯水1分钟捞出",
+                    "热油爆葱花，加莲藕和青椒",
+                    "加醋、盐翻炒均匀"
+                ],
+                lazyMethod: [
+                    "莲藕切片，直接炒",
+                    "加调料翻炒3分钟"
+                ]
+            },
+            {
+                name: "西红柿鸡蛋汤",
+                type: "家常菜",
+                icon: "fa-coffee",
+                time: "10分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "西红柿 1个",
+                    "鸡蛋 1个",
+                    "葱花 适量",
+                    "盐 2g",
+                    "香油 3ml",
+                    "水淀粉 10ml"
+                ],
+                method: [
+                    "西红柿切块，鸡蛋搅匀",
+                    "锅中加水烧开，放西红柿",
+                    "淋入鸡蛋液，加水淀粉",
+                    "加盐、香油、葱花即可"
+                ],
+                lazyMethod: [
+                    "西红柿切块煮水",
+                    "打入鸡蛋，加盐即可"
+                ]
+            },
+            {
+                name: "紫菜蛋花汤",
+                type: "家常菜",
+                icon: "fa-coffee",
+                time: "5分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "紫菜 1小把",
+                    "鸡蛋 1个",
+                    "葱花 适量",
+                    "盐 2g",
+                    "香油 3ml"
+                ],
+                method: [
+                    "鸡蛋搅匀，紫菜撕碎",
+                    "锅中加水烧开，放紫菜",
+                    "淋入鸡蛋液搅拌",
+                    "加盐、香油、葱花即可"
+                ],
+                lazyMethod: [
+                    "水烧开，加紫菜和鸡蛋",
+                    "加盐和香油即可"
+                ]
+            },
+            {
+                name: "凉拌木耳",
+                type: "家常菜",
+                icon: "fa-leaf",
+                time: "10分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "干木耳 10g",
+                    "蒜 3瓣",
+                    "生抽 10ml",
+                    "醋 10ml",
+                    "香油 5ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "木耳泡发，焯水2分钟，捞出过凉",
+                    "加入蒜末和所有调料",
+                    "拌匀即可食用"
+                ],
+                lazyMethod: [
+                    "即食木耳加所有调料",
+                    "拌匀即可"
+                ]
+            },
+            {
+                name: "蒸水蛋",
+                type: "家常菜",
+                icon: "fa-fire",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "鸡蛋 3个",
+                    "温水 150ml",
+                    "盐 2g",
+                    "生抽 5ml",
+                    "香油 3ml",
+                    "葱花 适量"
+                ],
+                method: [
+                    "鸡蛋加盐搅匀，加温水拌匀",
+                    "过滤到蒸碗中，盖保鲜膜",
+                    "蒸锅上汽后蒸8分钟",
+                    "淋生抽、香油，撒葱花"
+                ],
+                lazyMethod: [
+                    "鸡蛋加水加盐搅匀",
+                    "微波炉高火2分钟即可"
+                ]
+            },
+            {
+                name: "家常豆腐",
+                type: "家常菜",
+                icon: "fa-cutlery",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "豆腐 1块",
+                    "猪肉末 50g",
+                    "豆瓣酱 10g",
+                    "食用油 20ml",
+                    "盐 2g",
+                    "葱花 适量"
+                ],
+                method: [
+                    "豆腐切块，煎至两面金黄",
+                    "炒香猪肉末和豆瓣酱",
+                    "加豆腐和少量水焖3分钟",
+                    "加盐调味，撒葱花出锅"
+                ],
+                lazyMethod: [
+                    "豆腐切块煎黄",
+                    "加肉末和豆瓣酱焖3分钟"
+                ]
+            },
+            
+            // 山东菜 (15道)
+            {
+                name: "山东炒合菜",
+                type: "山东菜",
+                icon: "fa-pagelines",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "绿豆芽 200g",
+                    "韭菜 100g",
+                    "鸡蛋 2个",
+                    "粉丝 1小把",
+                    "胡萝卜 50g",
+                    "食用油 30ml",
+                    "生抽 10ml",
+                    "盐 3g",
+                    "蒜末 5g"
+                ],
+                method: [
+                    "粉丝泡软切段，韭菜切段，胡萝卜切丝",
+                    "鸡蛋炒熟盛出",
+                    "爆香蒜末，炒胡萝卜，加豆芽、粉丝、韭菜",
+                    "加调料，放鸡蛋炒匀"
+                ],
+                lazyMethod: [
+                    "所有食材切好，同锅快炒",
+                    "加调料翻炒2分钟"
+                ]
+            },
+            {
+                name: "家常炒白菜",
+                type: "山东菜",
+                icon: "fa-envira",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "大白菜 400g",
+                    "五花肉 100g",
+                    "葱 10g",
+                    "姜 5g",
+                    "食用油 20ml",
+                    "生抽 10ml",
+                    "盐 2g",
+                    "醋 5ml"
+                ],
+                method: [
+                    "白菜切片，五花肉切片，葱姜切末",
+                    "炒五花肉至出油，爆香葱姜",
+                    "放白菜翻炒至软",
+                    "加生抽、盐，滴醋提味"
+                ],
+                lazyMethod: [
+                    "白菜和五花肉同炒",
+                    "加调料翻炒至熟"
+                ]
+            },
+            {
+                name: "醋溜土豆丝",
+                type: "山东菜",
+                icon: "fa-cutlery",
+                time: "12分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "土豆 2个",
+                    "青椒 1个",
+                    "葱 10g",
+                    "蒜 5g",
+                    "食用油 25ml",
+                    "醋 15ml",
+                    "生抽 5ml",
+                    "盐 3g",
+                    "白糖 5g"
+                ],
+                method: [
+                    "土豆青椒切丝，土豆丝泡水",
+                    "爆香葱蒜，放土豆丝和青椒",
+                    "加醋、生抽、盐、糖",
+                    "翻炒均匀即可"
+                ],
+                lazyMethod: [
+                    "土豆切丝直接炒",
+                    "加所有调料翻炒3分钟"
+                ]
+            },
+            {
+                name: "炸耦合",
+                type: "山东菜",
+                icon: "fa-fire",
+                time: "20分钟",
+                difficulty: "中等",
+                ingredients: [
+                    "莲藕 1节",
+                    "猪肉馅 150g",
+                    "面粉 100g",
+                    "鸡蛋 1个",
+                    "食用油 适量",
+                    "盐 3g",
+                    "葱姜末 适量"
+                ],
+                method: [
+                    "莲藕切片，肉馅加调料拌匀",
+                    "两片莲藕夹肉馅，裹面糊",
+                    "热油炸至金黄",
+                    "捞出沥油即可"
+                ],
+                lazyMethod: [
+                    "买现成肉馅，夹入藕片",
+                    "裹面粉糊炸熟"
+                ]
+            },
+            {
+                name: "葱爆肉",
+                type: "山东菜",
+                icon: "fa-cutlery",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "猪肉 200g",
+                    "大葱 2根",
+                    "生抽 10ml",
+                    "料酒 5ml",
+                    "食用油 30ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "猪肉切片，大葱切段",
+                    "炒肉片至变色，加料酒",
+                    "放大葱翻炒至软",
+                    "加生抽、盐炒匀"
+                ],
+                lazyMethod: [
+                    "肉和大葱同炒",
+                    "加调料翻炒至熟"
+                ]
+            },
+            {
+                name: "山东拌菜",
+                type: "山东菜",
+                icon: "fa-leaf",
+                time: "10分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "黄瓜 1根",
+                    "粉丝 1小把",
+                    "木耳 10g",
+                    "蒜 5瓣",
+                    "生抽 10ml",
+                    "醋 10ml",
+                    "香油 5ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "粉丝泡软，木耳泡发，黄瓜切丝",
+                    "粉丝和木耳焯水，过凉",
+                    "加黄瓜和所有调料",
+                    "拌匀即可"
+                ],
+                lazyMethod: [
+                    "所有食材切好，加调料拌匀"
+                ]
+            },
+            {
+                name: "白菜炖豆腐",
+                type: "山东菜",
+                icon: "fa-fire",
+                time: "20分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "白菜 300g",
+                    "豆腐 1块",
+                    "五花肉 50g",
+                    "葱 10g",
+                    "姜 5g",
+                    "食用油 20ml",
+                    "生抽 10ml",
+                    "盐 3g"
+                ],
+                method: [
+                    "白菜切块，豆腐切块，五花肉切片",
+                    "炒五花肉至出油，爆香葱姜",
+                    "放白菜炒软，加豆腐和水",
+                    "炖10分钟，加调料即可"
+                ],
+                lazyMethod: [
+                    "所有材料切块，加水炖15分钟",
+                    "加盐调味"
+                ]
+            },
+            {
+                name: "菠菜炒鸡蛋",
+                type: "山东菜",
+                icon: "fa-leaf",
+                time: "10分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "菠菜 300g",
+                    "鸡蛋 3个",
+                    "食用油 30ml",
+                    "盐 3g",
+                    "蒜末 5g"
+                ],
+                method: [
+                    "菠菜焯水切段，鸡蛋搅匀",
+                    "炒鸡蛋盛出，再炒菠菜",
+                    "加鸡蛋、蒜末、盐",
+                    "翻炒均匀即可"
+                ],
+                lazyMethod: [
+                    "菠菜焯水，与鸡蛋同炒",
+                    "加盐调味"
+                ]
+            },
+            {
+                name: "海米冬瓜",
+                type: "山东菜",
+                icon: "fa-cutlery",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "冬瓜 300g",
+                    "海米 20g",
+                    "葱 10g",
+                    "姜 5g",
+                    "食用油 20ml",
+                    "盐 2g",
+                    "香油 3ml"
+                ],
+                method: [
+                    "冬瓜切片，海米泡发，葱姜切末",
+                    "爆香葱姜和海米",
+                    "放冬瓜翻炒，加少量水",
+                    "焖5分钟，加盐和香油"
+                ],
+                lazyMethod: [
+                    "冬瓜切片，与海米同炒",
+                    "加水焖5分钟，加盐"
+                ]
+            },
+            {
+                name: "家常炖菜",
+                type: "山东菜",
+                icon: "fa-fire",
+                time: "25分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "土豆 1个",
+                    "白菜 200g",
+                    "豆腐 1块",
+                    "五花肉 100g",
+                    "食用油 20ml",
+                    "生抽 10ml",
+                    "盐 3g"
+                ],
+                method: [
+                    "所有材料切块，炒五花肉至出油",
+                    "加土豆炒片刻，加白菜",
+                    "加豆腐和水，炖15分钟",
+                    "加调料即可"
+                ],
+                lazyMethod: [
+                    "所有材料切块，加水炖20分钟",
+                    "加盐调味"
+                ]
+            },
+            {
+                name: "山东大拌菜",
+                type: "山东菜",
+                icon: "fa-leaf",
+                time: "10分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "生菜 100g",
+                    "黄瓜 1根",
+                    "番茄 1个",
+                    "洋葱 半个",
+                    "生抽 10ml",
+                    "醋 10ml",
+                    "香油 5ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "所有蔬菜洗净切块或撕片",
+                    "加入所有调料",
+                    "拌匀即可食用"
+                ],
+                lazyMethod: [
+                    "蔬菜切好，加调料拌匀即可"
+                ]
+            },
+            {
+                name: "炒杂蔬",
+                type: "山东菜",
+                icon: "fa-pagelines",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "胡萝卜 1根",
+                    "西蓝花 1小朵",
+                    "玉米 1根",
+                    "豌豆 50g",
+                    "食用油 20ml",
+                    "盐 3g",
+                    "蒜末 5g"
+                ],
+                method: [
+                    "所有蔬菜切小块，焯水1分钟",
+                    "爆香蒜末，放入所有蔬菜",
+                    "加盐翻炒均匀",
+                    "炒匀即可出锅"
+                ],
+                lazyMethod: [
+                    "蔬菜切好直接炒",
+                    "加盐翻炒3分钟"
+                ]
+            },
+            {
+                name: "咸鱼茄子",
+                type: "山东菜",
+                icon: "fa-fire",
+                time: "20分钟",
+                difficulty: "中等",
+                ingredients: [
+                    "茄子 2个",
+                    "咸鱼 50g",
+                    "葱 10g",
+                    "姜 5g",
+                    "蒜 5g",
+                    "食用油 30ml",
+                    "生抽 10ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "茄子切块，咸鱼切碎，葱姜蒜切末",
+                    "茄子炸软捞出，炒香咸鱼和葱姜蒜",
+                    "加茄子、生抽、盐",
+                    "翻炒均匀即可"
+                ],
+                lazyMethod: [
+                    "茄子切块，与咸鱼同炒",
+                    "加调料翻炒至熟"
+                ]
+            },
+            {
+                name: "肉炒芹菜",
+                type: "山东菜",
+                icon: "fa-cutlery",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "芹菜 300g",
+                    "猪肉 150g",
+                    "葱 10g",
+                    "食用油 30ml",
+                    "生抽 10ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "芹菜切段，猪肉切丝，葱切花",
+                    "炒肉丝至变色，加芹菜",
+                    "加生抽、盐翻炒",
+                    "炒匀即可出锅"
+                ],
+                lazyMethod: [
+                    "芹菜和肉丝同炒",
+                    "加调料翻炒至熟"
+                ]
+            },
+            {
+                name: "萝卜丝汤",
+                type: "山东菜",
+                icon: "fa-coffee",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "萝卜 1根",
+                    "粉丝 1小把",
+                    "鸡蛋 1个",
+                    "葱 10g",
+                    "食用油 10ml",
+                    "盐 3g",
+                    "香油 3ml"
+                ],
+                method: [
+                    "萝卜切丝，粉丝泡软，鸡蛋搅匀，葱切花",
+                    "热油炒萝卜丝，加水烧开",
+                    "加粉丝，淋鸡蛋液",
+                    "加盐、香油、葱花"
+                ],
+                lazyMethod: [
+                    "萝卜切丝煮水，加粉丝和鸡蛋",
+                    "加盐调味"
+                ]
+            },
+            
+            // 东北菜 (10道)
+            {
+                name: "东北乱炖",
+                type: "东北菜",
+                icon: "fa-fire",
+                time: "25分钟",
+                difficulty: "中等",
+                ingredients: [
+                    "土豆 1个",
+                    "胡萝卜 1根",
+                    "茄子 1个",
+                    "青椒 1个",
+                    "五花肉 100g",
+                    "葱 10g",
+                    "姜 5g",
+                    "蒜 5g",
+                    "食用油 20ml",
+                    "生抽 15ml",
+                    "盐 3g",
+                    "清水 200ml"
+                ],
+                method: [
+                    "所有蔬菜切块，五花肉切片，葱姜蒜切末",
+                    "炒五花肉至出油，爆香葱姜蒜",
+                    "放所有蔬菜翻炒2分钟",
+                    "加调料和水，炖15分钟"
+                ],
+                lazyMethod: [
+                    "所有食材切大块，加调料和水",
+                    "大火烧开后小火炖20分钟"
+                ]
+            },
+            {
+                name: "地三鲜",
+                type: "东北菜",
+                icon: "fa-leaf",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "土豆 1个",
+                    "茄子 1个",
+                    "青椒 1个",
+                    "葱 10g",
+                    "蒜 5g",
+                    "食用油 50ml",
+                    "生抽 10ml",
+                    "盐 3g",
+                    "白糖 3g"
+                ],
+                method: [
+                    "土豆、茄子、青椒切块，葱蒜切末",
+                    "炸土豆和茄子1分钟，捞出",
+                    "爆香葱蒜，放所有蔬菜",
+                    "加调料翻炒均匀"
+                ],
+                lazyMethod: [
+                    "蔬菜切块直接炒，不油炸",
+                    "加调料焖3分钟"
+                ]
+            },
+            {
+                name: "东北酸菜炒肉丝",
+                type: "东北菜",
+                icon: "fa-cutlery",
+                time: "12分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "东北酸菜 200g",
+                    "猪肉 100g",
+                    "葱 10g",
+                    "姜 5g",
+                    "食用油 20ml",
+                    "生抽 10ml",
+                    "盐 2g",
+                    "胡椒粉 1g"
+                ],
+                method: [
+                    "酸菜切丝，猪肉切丝，葱姜切末",
+                    "炒肉丝至变色，爆香葱姜",
+                    "放酸菜丝大火翻炒3分钟",
+                    "加调料炒匀"
+                ],
+                lazyMethod: [
+                    "酸菜和肉丝切好同炒",
+                    "加调料翻炒2分钟"
+                ]
+            },
+            {
+                name: "东北大拉皮",
+                type: "东北菜",
+                icon: "fa-pagelines",
+                time: "10分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "拉皮 200g",
+                    "黄瓜 1根",
+                    "胡萝卜 半根",
+                    "香菜 少许",
+                    "蒜末 10g",
+                    "生抽 15ml",
+                    "香醋 10ml",
+                    "芝麻酱 15g",
+                    "盐 2g",
+                    "白糖 3g"
+                ],
+                method: [
+                    "拉皮泡软切段，黄瓜和胡萝卜切丝",
+                    "芝麻酱调开，与其他调料混合",
+                    "所有材料放入碗中，倒酱汁",
+                    "拌匀即可"
+                ],
+                lazyMethod: [
+                    "现成拉皮和蔬菜丝，加调料拌匀"
+                ]
+            },
+            {
+                name: "东北炒豆角",
+                type: "东北菜",
+                icon: "fa-pagelines",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "豆角 300g",
+                    "猪肉 100g",
+                    "大蒜 5g",
+                    "食用油 25ml",
+                    "生抽 10ml",
+                    "盐 3g",
+                    "清水 50ml"
+                ],
+                method: [
+                    "豆角去筋掰段，猪肉切片，大蒜切末",
+                    "炒猪肉至变色，加蒜末爆香",
+                    "放豆角翻炒2分钟",
+                    "加调料和水，焖10分钟"
+                ],
+                lazyMethod: [
+                    "豆角掰段，与肉同炒",
+                    "加水焖10分钟，加盐"
+                ]
+            },
+            {
+                name: "小鸡炖蘑菇",
+                type: "东北菜",
+                icon: "fa-fire",
+                time: "30分钟",
+                difficulty: "中等",
+                ingredients: [
+                    "鸡肉 300g",
+                    "干蘑菇 50g",
+                    "土豆 1个",
+                    "葱 10g",
+                    "姜 5g",
+                    "食用油 20ml",
+                    "生抽 15ml",
+                    "盐 3g",
+                    "清水 300ml"
+                ],
+                method: [
+                    "鸡肉切块焯水，蘑菇泡发，土豆切块",
+                    "炒鸡肉至微黄，爆香葱姜",
+                    "加蘑菇、土豆、调料和水",
+                    "炖20分钟即可"
+                ],
+                lazyMethod: [
+                    "用鸡胸肉切块，加蘑菇和土豆",
+                    "加调料和水炖20分钟"
+                ]
+            },
+            {
+                name: "东北酸菜白肉",
+                type: "东北菜",
+                icon: "fa-fire",
+                time: "25分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "东北酸菜 200g",
+                    "五花肉 150g",
+                    "葱 10g",
+                    "姜 5g",
+                    "食用油 10ml",
+                    "盐 3g",
+                    "清水 300ml"
+                ],
+                method: [
+                    "酸菜切丝，五花肉切片，葱姜切丝",
+                    "炒香葱姜，加酸菜翻炒",
+                    "加五花肉和水，炖20分钟",
+                    "加盐调味"
+                ],
+                lazyMethod: [
+                    "所有材料放入锅中，加水炖25分钟",
+                    "加盐调味"
+                ]
+            },
+            {
+                name: "东北拌茄子",
+                type: "东北菜",
+                icon: "fa-leaf",
+                time: "15分钟",
+                difficulty: "超简单",
+                ingredients: [
+                    "茄子 2个",
+                    "大蒜 5瓣",
+                    "生抽 10ml",
+                    "醋 5ml",
+                    "香油 5ml",
+                    "盐 2g"
+                ],
+                method: [
+                    "茄子切条，蒸熟",
+                    "大蒜切末，与其他调料混合",
+                    "茄子放凉，加入调料",
+                    "拌匀即可"
+                ],
+                lazyMethod: [
+                    "茄子微波炉加热3分钟",
+                    "加调料拌匀"
+                ]
+            },
+            {
+                name: "锅包肉简易版",
+                type: "东北菜",
+                icon: "fa-fire",
+                time: "20分钟",
+                difficulty: "中等",
+                ingredients: [
+                    "猪肉 200g",
+                    "淀粉 50g",
+                    "鸡蛋 1个",
+                    "食用油 适量",
+                    "醋 20ml",
+                    "白糖 20g",
+                    "盐 2g"
+                ],
+                method: [
+                    "猪肉切片，用淀粉和鸡蛋挂糊",
+                    "炸至金黄捞出",
+                    "熬糖醋汁，倒入肉片",
+                    "翻炒均匀即可"
+                ],
+                lazyMethod: [
+                    "肉片挂糊炸熟，加糖醋酱翻炒"
+                ]
+            },
+            {
+                name: "东北疙瘩汤",
+                type: "东北菜",
+                icon: "fa-coffee",
+                time: "15分钟",
+                difficulty: "简单",
+                ingredients: [
+                    "面粉 100g",
+                    "鸡蛋 1个",
+                    "番茄 1个",
+                    "青菜 50g",
+                    "葱 10g",
+                    "食用油 10ml",
+                    "盐 3g"
+                ],
+                method: [
+                    "面粉加水搓成小疙瘩，番茄切块",
+                    "炒香番茄至出汁，加水烧开",
+                    "下入面疙瘩煮熟",
+                    "淋鸡蛋液，加青菜、盐、葱花"
+                ],
+                lazyMethod: [
+                    "面粉加水搅成疙瘩，煮开水下锅",
+                    "加番茄和鸡蛋，加盐"
+                ]
+            }
+        ];
+
+        // 获取随机的n道菜品
+        function getRandomRecipes(count = 5) {
+            const shuffled = [...recipes].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+
+        // 按类型筛选菜品
+        function filterRecipesByType(type) {
+            if (type === 'all') return [...recipes];
+            return recipes.filter(recipe => recipe.type === type);
+        }
+
+        // 渲染菜品
+        function renderRecipes(recipesToRender) {
+            const container = document.getElementById('recipesContainer');
+            container.innerHTML = '';
+            
+            if (recipesToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl shadow-card p-8 text-center transition-all duration-300 hover:shadow-card-hover">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <i class="fa fa-search text-4xl text-gray-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-3">未找到菜品</h3>
+                        <p class="text-gray-500 max-w-xl mx-auto">
+                            没有找到符合条件的菜品，请尝试其他筛选条件
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            
+            recipesToRender.forEach((recipe, index) => {
+                // 菜系颜色
+                let typeColor = "bg-home";
+                if (recipe.type === "山东菜") typeColor = "bg-shandong";
+                if (recipe.type === "东北菜") typeColor = "bg-northeast";
+                
+                // 难度标识
+                let difficultyClass = "bg-green-100 text-green-800";
+                if (recipe.difficulty === "中等") difficultyClass = "bg-yellow-100 text-yellow-800";
+                
+                // 创建菜品卡片
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl shadow-card overflow-hidden transition-all duration-500 hover:shadow-card-hover opacity-0 translate-y-4';
+                card.style.transitionDelay = `${index * 50}ms`;
+                
+                // 卡片内容
+                card.innerHTML = `
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 rounded-full ${typeColor}/10 flex items-center justify-center mr-4">
+                                    <i class="fa ${recipe.icon} text-xl ${typeColor}"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-gray-800">${recipe.name}</h3>
+                            </div>
+                            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full ${typeColor}/20 text-${typeColor.split('-')[1]}-800">
+                                ${recipe.type}
+                            </span>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-3 mb-5 text-sm">
+                            <div class="flex items-center text-gray-600">
+                                <i class="fa fa-clock-o mr-1 text-gray-400"></i>
+                                ${recipe.time}
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fa fa-signal mr-1 text-gray-400"></i>
+                                <span class="px-2 py-0.5 rounded text-xs font-medium ${difficultyClass}">
+                                    ${recipe.difficulty}
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <!-- 材料 -->
+                        <div class="mb-5">
+                            <h4 class="font-semibold text-gray-700 mb-2 flex items-center">
+                                <i class="fa fa-shopping-basket text-secondary mr-2 text-sm"></i>材料：
+                            </h4>
+                            <ul class="text-gray-600 text-sm space-y-1 pl-6 list-disc max-h-24 overflow-y-auto pr-2">
+                                ${recipe.ingredients.map(ingredient => `<li>${ingredient}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div class="section-divider my-4"></div>
+                        
+                        <!-- 制作方法 -->
+                        <div class="mb-5">
+                            <h4 class="font-semibold text-gray-700 mb-2 flex items-center">
+                                <i class="fa fa-fire text-primary mr-2 text-sm"></i>制作方法：
+                            </h4>
+                            <ol class="text-gray-600 text-sm space-y-1 pl-6 list-decimal max-h-32 overflow-y-auto pr-2">
+                                ${recipe.method.map(step => `<li>${step}</li>`).join('')}
+                            </ol>
+                        </div>
+                        
+                        <!-- 懒人版 -->
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-2 flex items-center">
+                                <i class="fa fa-bolt text-secondary mr-2 text-sm"></i>超简单版：
+                            </h4>
+                            <ol class="text-gray-600 text-sm space-y-1 pl-6 list-decimal">
+                                ${recipe.lazyMethod.map(step => `<li>${step}</li>`).join('')}
+                            </ol>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+                
+                // 动画效果
+                setTimeout(() => {
+                    card.classList.remove('opacity-0', 'translate-y-4');
+                }, 100);
+            });
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 随机按钮点击事件
+            document.getElementById('randomBtn').addEventListener('click', () => {
+                // 添加点击效果
+                const btn = document.getElementById('randomBtn');
+                btn.classList.add('scale-95');
+                setTimeout(() => btn.classList.remove('scale-95'), 200);
+                
+                // 生成并渲染随机菜品
+                const randomRecipes = getRandomRecipes(5);
+                renderRecipes(randomRecipes);
+                
+                // 更新筛选按钮状态
+                updateFilterButtons('all');
+                
+                // 滚动到菜品区域
+                document.getElementById('recipesContainer').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 查看全部按钮点击事件
+            document.getElementById('showAllBtn').addEventListener('click', () => {
+                // 添加点击效果
+                const btn = document.getElementById('showAllBtn');
+                btn.classList.add('scale-95');
+                setTimeout(() => btn.classList.remove('scale-95'), 200);
+                
+                // 渲染所有菜品
+                renderRecipes(recipes);
+                
+                // 更新筛选按钮状态
+                updateFilterButtons('all');
+                
+                // 滚动到菜品区域
+                document.getElementById('recipesContainer').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 类型筛选按钮点击事件
+            document.querySelectorAll('.type-filter').forEach(button => {
+                button.addEventListener('click', () => {
+                    const type = button.getAttribute('data-type');
+                    const filteredRecipes = filterRecipesByType(type);
+                    renderRecipes(filteredRecipes);
+                    updateFilterButtons(type);
+                    
+                    // 滚动到菜品区域
+                    document.getElementById('recipesContainer').scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+        
+        // 更新筛选按钮状态
+        function updateFilterButtons(activeType) {
+            document.querySelectorAll('.type-filter').forEach(button => {
+                if (button.getAttribute('data-type') === activeType) {
+                    button.classList.remove('bg-gray-100', 'hover:bg-gray-200', 'text-gray-700');
+                    button.classList.add('bg-primary', 'text-white');
+                } else {
+                    button.classList.remove('bg-primary', 'text-white');
+                    button.classList.add('bg-gray-100', 'hover:bg-gray-200', 'text-gray-700');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
